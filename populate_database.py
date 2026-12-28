@@ -6,13 +6,13 @@ from models import User
 from sqlalchemy import select
 
 
-DEFAULT_ADMIN_EMAIL = "admin@hackathon.local"
-DEFAULT_ADMIN_PASSWORD = "admin123"
-
-
 def populate_admin_user():
-    admin_email = os.getenv("ADMIN_EMAIL", DEFAULT_ADMIN_EMAIL)
-    admin_password = os.getenv("ADMIN_PASSWORD", DEFAULT_ADMIN_PASSWORD)
+    admin_email = os.getenv("ADMIN_EMAIL")
+    admin_password = os.getenv("ADMIN_PASSWORD")
+
+    if not admin_email or not admin_password:
+        print("Set ADMIN_EMAIL and ADMIN_PASSWORD in the .env file.")
+        return
 
     existing_user = db.session.scalars(
         select(User).filter_by(email=admin_email)

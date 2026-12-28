@@ -1,6 +1,6 @@
 from factory import db
 from pydantic import BaseModel
-from utils.response_schema import OrmBase
+from utils.response_schema import OrmBase, RecordId, ResponseBase, ShortText, UtcDatetime
 from typing import Optional
 from datetime import datetime
 
@@ -26,21 +26,21 @@ class TaskResponse(OrmBase):
     completed_at: Optional[datetime] = None
     subject_id: int
 
-class TaskResponseList(OrmBase):
+class TaskResponseList(ResponseBase):
     tasks: list[TaskResponse]
 
 class TaskCreate(BaseModel):
-    title: str
+    title: ShortText
     description: Optional[str] = None
-    due_date: datetime
-    subject_id: int
+    due_date: UtcDatetime
+    subject_id: RecordId
 
 class TaskUpdate(BaseModel):
-    title: Optional[str] = None
+    title: ShortText = None
     description: Optional[str] = None
-    due_date: Optional[datetime] = None
-    completed: Optional[bool] = None
+    due_date: UtcDatetime = None
+    completed: bool = None
 
 class TaskSearchModel(BaseModel):
-    subject_id: Optional[int] = None
+    subject_id: Optional[RecordId] = None
     completed: Optional[bool] = None

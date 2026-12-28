@@ -106,7 +106,7 @@ def put_task(task_id):
         return response, 404
     
     if "completed" in data:
-        task.completed_at = datetime.utcnow() if data["completed"] else None
+        task.completed_at = datetime.now(timezone.utc) if data["completed"] else None
 
     for key, value in data.items():
         setattr(task, key, value)

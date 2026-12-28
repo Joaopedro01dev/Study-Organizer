@@ -1,5 +1,5 @@
 from factory import db
-from utils.response_schema import OrmBase
+from utils.response_schema import OrmBase, ResponseBase, ShortText
 from typing import Optional, List
 from datetime import datetime
 from pydantic import BaseModel
@@ -51,14 +51,14 @@ class SubjectResponse(OrmBase):
     progress_percentage: float
     next_due_date: Optional[datetime] = None
 
-class SubjectResponseList(BaseModel):
+class SubjectResponseList(ResponseBase):
     subjects: list[SubjectResponse]
 
 # O que a gente quer que a API RECEBA
 class SubjectCreate(BaseModel):
-    name: str
+    name: ShortText
     description: Optional[str] = None
 
 class SubjectUpdate(BaseModel):
-    name: Optional[str] = None
+    name: ShortText = None
     description: Optional[str] = None

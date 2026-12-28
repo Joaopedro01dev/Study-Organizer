@@ -73,7 +73,7 @@ def get_subject(subject_id):
 @jwt_required()
 def put_subject(subject_id):
     """
-    Updata a subject
+    Update a subject
     """
 
     current_user_identify = get_jwt_identity()
@@ -86,7 +86,7 @@ def put_subject(subject_id):
         return response, 404
     
     if subject.user_id != user.id:
-        response = GenericResponse(msg="Só é possivel atualizar as proprias máterias")
+        response = GenericResponse(msg="Só é possivel atualizar as proprias materias")
         return response, 403
     
     data = request.context.json.model_dump(exclude_unset=True)

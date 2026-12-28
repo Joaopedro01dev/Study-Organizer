@@ -12,7 +12,7 @@ migrate = Migrate()
 jwt = JWTManager()
 api = SpecTree(
     "flask",
-    title="Flask Backend Template",
+    title="Study Organizer API",
     version="v1.0",
     path="docs",
     security_schemes=[
@@ -42,6 +42,10 @@ def create_app():
         current_user = db.session.scalars(select(User).filter_by(email=data["sub"])).first()
 
         return current_user
+
+    @app.errorhandler(OverflowError)
+    def handle_overflow(error):
+        return {"msg": "Registro nao encontrado"}, 404
 
     from controllers import user_controller, auth_controller, subject_controller, task_controller
 
